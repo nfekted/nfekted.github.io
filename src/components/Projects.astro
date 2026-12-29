@@ -4,6 +4,7 @@ import Base from '../layouts/Base.astro';
 import BoardCase from './BoardCase.astro';
 import Place from './places/Place.astro';
 import Cinema from './places/Cinema.astro';
+import Drawers from './places/Drawers.astro';
 import Lighthouse from './places/Lighthouse.astro';
 import Station from './places/Station.astro';
 import WaitingRoom from './places/WaitingRoom.astro';
@@ -11,13 +12,14 @@ import { ui, paths, playable, tools, type Lang } from '../data/content';
 interface Props { lang: Lang }
 const { lang } = Astro.props;
 const t = ui[lang];
-const [studio, free, wuwa, warframe] = playable;
+const [drawer, studio, free, wuwa, warframe] = playable;
 ---
 <Base lang={lang} page="projects">
   <div class="lead"><h1>{t.titles.projects}</h1><p>{t.projectsIntro}</p><a class="action" href={paths[lang].list}>{t.seeList}</a></div>
 
   <section class="wing">
     <h2>{t.playable}</h2>
+    <Place lang={lang} project={drawer} kind="drawers"><Drawers /></Place>
     <Place lang={lang} project={studio} kind="cinema"><Cinema /></Place>
     <Place lang={lang} project={free} kind="waiting"><WaitingRoom /></Place>
     <Place lang={lang} project={wuwa} kind="lighthouse"><Lighthouse /></Place>

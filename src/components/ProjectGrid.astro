@@ -1,12 +1,12 @@
 ---
 import Base from '../layouts/Base.astro';
 import Cinema from './places/Cinema.astro';
+import Drawers from './places/Drawers.astro';
 import Lighthouse from './places/Lighthouse.astro';
 import Station from './places/Station.astro';
 import WaitingRoom from './places/WaitingRoom.astro';
 import Album from './covers/Album.astro';
 import Board from './covers/Board.astro';
-import Gift from './covers/Gift.astro';
 import Lockers from './covers/Lockers.astro';
 import Table from './covers/Table.astro';
 import '../styles/places.css';
@@ -17,11 +17,11 @@ const { lang } = Astro.props;
 const t = ui[lang];
 const places = {
   'Estúdio de Efeitos': ['cinema', Cinema], 'Hora Livre': ['waiting', WaitingRoom],
-  'WuWa Calculator': ['lighthouse', Lighthouse], 'Warframe Tracker': ['station', Station],
+  'WuWa Calculator': ['lighthouse', Lighthouse], 'Warframe Tracker': ['station', Station], 'Gaveta da Bagunça': ['drawers', Drawers],
 } as Record<string, [string, typeof Cinema]>;
 const covers = {
   'agent-board': ['board', Board], 'skill-loadout': ['lockers', Lockers], 'World Album': ['album', Album],
-  'Mesa de RPG': ['table', Table], 'Amigo Secreto': ['gift', Gift],
+  'Mesa de RPG': ['table', Table],
 } as Record<string, [string, typeof Board]>;
 const cards = [...playable, ...tools].map((p) => {
   const [kind, Art] = places[p.name] ?? covers[p.name] ?? [];

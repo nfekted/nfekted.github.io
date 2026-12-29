@@ -1,0 +1,41 @@
+---
+// Gaveta da Bagunça: uma parede inteira de gavetas; algumas ficaram abertas e uma delas se mexe sozinha.
+// As peças repetidas com <use> levam a cor no próprio atributo: seletores do CSS não chegam até elas.
+const W = 1600 / 12, H = 115;
+const open = ['2-1', '3-3', '8-1', '9-3'];
+const shut = Array.from({ length: 60 }, (_, i) => [i % 12, Math.floor(i / 12)])
+  .filter(([c, r]) => !((c === 5 || c === 6) && r > 1) && !open.includes(`${c}-${r}`) && !(c === 4 && r === 1));
+const at = (c: number, r: number) => `translate(${+(c * W).toFixed(1)} ${r * H})`;
+---
+<svg viewBox="0 0 1600 800" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <linearGradient id="dr-spill" x1="0" y1="0" x2="0" y2="1"><stop class="s-light" offset="0" /><stop class="s-light-out" offset="1" /></linearGradient>
+    <linearGradient id="dr-glow" x1="0" y1="1" x2="0" y2="0"><stop class="s-light" offset="0" /><stop class="s-light-out" offset="1" /></linearGradient>
+    <g id="dr-shut"><rect style="fill: var(--front)" x="5" y="5" width="123" height="105" rx="5" /><rect style="fill: var(--panel)" x="15" y="15" width="103" height="85" rx="3" /><rect style="fill: var(--knob)" x="46" y="50" width="41" height="11" rx="5.5" /></g>
+    <g id="dr-inside"><path d="M4 8L-22-96H155L129 8z" fill="url(#dr-glow)" /><path style="fill: var(--light)" d="M8 8H125L139 56H-6z" /></g>
+    <g id="dr-front"><rect fill="#000" opacity=".18" x="-6" y="126" width="145" height="12" /><rect style="fill: var(--near)" x="-10" y="52" width="153" height="78" rx="6" /><rect style="fill: var(--panel)" x="2" y="63" width="129" height="56" rx="3" /><rect style="fill: var(--knob)" x="42" y="84" width="49" height="13" rx="6.5" /></g>
+  </defs>
+  <rect class="body" width="1600" height="575" />
+  {shut.map(([c, r]) => <use href="#dr-shut" transform={at(c, r)} />)}
+  <g transform={at(4, 1)}><rect class="lit" x="9" y="9" width="115" height="60" /><g class="restless"><use href="#dr-shut" /></g></g>
+
+  <g transform={at(2, 1)}><use href="#dr-inside" />
+    <rect class="red" x="38" y="2" width="58" height="60" /><rect class="red-hi" x="32" y="-10" width="70" height="17" /><path class="gold" d="M61-10h12V60H61zM67-10q-30-4-27-20 13-9 27 20 14-29 27-20 3 16-27 20z" />
+    <use href="#dr-front" /></g>
+  <g transform={at(8, 1)}><use href="#dr-inside" />
+    <g transform="rotate(24 40 20)"><rect class="gold" x="33" y="-44" width="15" height="100" /><rect class="red-hi" x="33" y="-54" width="15" height="13" /></g>
+    <circle class="blue" cx="92" cy="26" r="25" /><circle class="paper" cx="92" cy="26" r="15" /><path class="ink" d="M86 19h12l-7 15" />
+    <use href="#dr-front" /></g>
+  <g transform={at(3, 3)}><use href="#dr-inside" />
+    <g transform="rotate(-12 66 24)"><rect class="blue" x="18" y="2" width="98" height="52" rx="25" /><path class="paper" d="M38 14h9v9h9v9h-9v9h-9v-9h-9v-9h9z" /><circle class="gold" cx="88" cy="21" r="6" /><circle class="red-hi" cx="100" cy="33" r="6" /></g>
+    <use href="#dr-front" /></g>
+  <g transform={at(9, 3)}><use href="#dr-inside" />
+    <circle class="paper rim" cx="66" cy="22" r="31" /><path class="ink" d="M66 22V2M66 22l14 9" />
+    <use href="#dr-front" /></g>
+
+  <rect class="ground" y="575" width="1600" height="225" />
+  <path class="boards" d="M0 612H1600M0 664H1600M0 736H1600M690 575L580 800M910 575L1020 800M470 575L140 800M1130 575L1460 800M250 575L-300 800M1350 575L1900 800" />
+  <rect class="skirt" y="568" width="1600" height="12" />
+  <path class="spill" d="M718 575H882L1010 800H590z" fill="url(#dr-spill)" />
+  <g class="stray"><ellipse class="shade" cx="1090" cy="702" rx="34" ry="7" /><g class="roll"><circle class="red" cx="1090" cy="668" r="34" /><circle class="paper" cx="1090" cy="668" r="21" /><path class="ink" d="M1078 660l9-7v30M1099 653v30" /></g></g>
+</svg>

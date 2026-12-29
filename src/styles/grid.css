@@ -28,12 +28,10 @@
 .lockers { --c1: #e0b28d; --c2: #c8754c; --c3: #96502f; --c4: #dd9468; --c5: #7a4a34; --c6: #4f8582; }
 .album { --c1: #8fb08a; --c2: #f1eedd; --c3: #5d7f5a; --c4: #cfdcc2; --c5: #4a86a0; --c6: #6d9a55; }
 .table { --c1: #a79cc4; --c2: #75669c; --c3: #54477a; --c4: #8e7fb5; --c5: #96694f; --c6: #e8dfc8; }
-.gift { --c1: #d9a3a3; --c2: #6f9a8a; --c3: #a86669; --c4: #4f7d70; --c5: #b3474f; --c6: #e3bd62; }
 :root[data-theme='dark'] .board { --c1: #16222e; --c2: #21313f; --c3: #0d151d; --c4: #3d5367; --c5: #8a4f38; --c6: #32566f; }
 :root[data-theme='dark'] .lockers { --c1: #23140e; --c2: #6a3823; --c3: #371c12; --c4: #8c4e33; --c5: #42271b; --c6: #2f5a58; }
 :root[data-theme='dark'] .album { --c1: #14231a; --c2: #35463a; --c3: #0b1510; --c4: #22332a; --c5: #2f6076; --c6: #567a43; }
 :root[data-theme='dark'] .table { --c1: #1a1528; --c2: #3a3058; --c3: #100c1a; --c4: #54467c; --c5: #573a2c; --c6: #a59b82; }
-:root[data-theme='dark'] .gift { --c1: #28141a; --c2: #23463d; --c3: #170a0f; --c4: #315f52; --c5: #7d2b36; --c6: #b18c3f; }
 
 @media (max-width: 900px) { .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 /* No celular, só capa e nome: cabe mais projeto por tela */
