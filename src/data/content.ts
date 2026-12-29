@@ -75,6 +75,11 @@ export const playable: PlayableProject[] = [
     why: { pt: 'Nasceu do mesmo incômodo da calculadora, mas com outra pergunta. Lá, eu queria saber o quanto um personagem é forte. Aqui, o que ainda falta. São mais de 800 itens, e ninguém guarda isso de cabeça.',
       en: 'It came from the same frustration as the calculator, but with a different question. There, I wanted to know how strong a character is. Here, what is still missing. There are over 800 items, and nobody keeps that in their head.' },
     shot: { image: warframe, phone: warframePhone, alt: { pt: 'Lista de itens do Warframe Tracker com o progresso de Maestria.', en: 'Warframe Tracker item list with Mastery progress.' } } },
+  { name: 'Gaveta da Bagunça', tech: ['JavaScript', 'Vite', 'GSAP'], tone: 'clay', href: app('gaveta-da-bagunca'), source: code('gaveta-da-bagunca'),
+    text: { pt: 'Ferramentas pequenas e aleatórias para usar no navegador, sem criar conta. Já tem um amigo secreto por link com senha e um bingo com narração.', en: 'A junk drawer of small, random browser tools, no account needed. In Portuguese. So far: a secret santa with password-protected links and a narrated bingo caller.' },
+    why: { pt: 'São ferramentas que eu procurava e não encontrava. Para o amigo secreto, todo mundo precisava criar conta. Para sortear um bingo, também não achei nada funcional sem cadastro. Então estou fazendo as minhas.',
+      en: 'These are tools I looked for and could not find. For a secret santa, everyone had to create an account. For drawing bingo numbers, I found nothing that worked without signing up either. So I am making my own.' },
+    shot: { image: gaveta, phone: gavetaPhone, alt: { pt: 'Gaveta aberta com amigo secreto, bingo, Hora Livre, Estúdio de Efeitos e algumas tralhas.', en: 'An open drawer with a secret santa, a bingo, Hora Livre, Estúdio de Efeitos and some odds and ends.' } } },
 ];
 
 export const tools: Project[] = [
