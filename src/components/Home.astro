@@ -1,0 +1,44 @@
+---
+import Base from '../layouts/Base.astro';
+import Featured from './Featured.astro';
+import { ui, paths, skills, NAME, type Lang, type PageId } from '../data/content';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = ui[lang];
+const groups = [[t.work, skills.work], [t.explored, skills.explored], [t.college, skills.college]] as const;
+const doors: PageId[] = ['projects', 'thinking', 'resume'];
+---
+<Base lang={lang} page="home">
+  <section class="hall">
+    <div class="hall-words">
+      <h1>{NAME}</h1>
+      <p>{t.tagline}</p>
+    </div>
+    <div class="corridor">
+      <div class="scene" aria-hidden="true">
+        <div class="ceiling"></div>
+        <div class="floor"></div>
+        <div class="wall left"><div class="door"><span class="leaf"></span></div></div>
+        <div class="wall end"><div class="door"><span class="passer"></span><span class="leaf"></span></div></div>
+        <div class="wall right"><div class="door"><span class="leaf"></span></div></div>
+      </div>
+      {doors.map((d, i) => <a class={`way w${i + 1}`} href={paths[lang][d]} data-door><span class="label">{t.nav[d]}</span></a>)}
+    </div>
+  </section>
+
+  <Featured lang={lang} />
+
+  <section class="about reveal">
+    <h2>{t.aboutTitle}</h2>
+    <div>{t.about.map((p) => <p>{p}</p>)}</div>
+  </section>
+
+  <section class="skills reveal">
+    <h2>{t.skillsTitle}</h2>
+    <div>
+      <h3>{t.daily}</h3>
+      <ul class="big">{skills.daily.map((s) => <li>{s}</li>)}</ul>
+      {groups.map(([k, items]) => <><h3>{k}</h3><ul class="small">{items.map((s) => <li>{s}</li>)}</ul></>)}
+    </div>
+  </section>
+</Base>

@@ -1,0 +1,36 @@
+---
+// Estação espacial: a porta é uma eclusa e, lá fora, algo grande demais passa na frente das estrelas.
+// Espalha sem padrão visível, mas sempre igual a cada build
+const rnd = (n: number) => { const v = Math.sin(n * 127.1 + 11.7) * 43758.5453; return v - Math.floor(v); };
+const stars = Array.from({ length: 170 }, (_, i) => [Math.round(100 + rnd(i) * 1400), Math.round(185 + rnd(i + 500) * 260), +(0.6 + rnd(i + 900) ** 3 * 2).toFixed(2)]);
+---
+<svg viewBox="0 0 1600 800" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <linearGradient id="st-hull" x1="0" y1="0" x2="0" y2="1"><stop class="s-hull-hi" offset="0" /><stop class="s-hull-lo" offset="1" /></linearGradient>
+    <linearGradient id="st-planet" x1="0" y1="0" x2="1" y2="1"><stop class="s-planet-hi" offset="0" /><stop class="s-planet-lo" offset=".7" /></linearGradient>
+    <linearGradient id="st-fall" x1="0" y1="0" x2="0" y2="1"><stop class="s-lamp" offset="0" /><stop class="s-lamp-out" offset="1" /></linearGradient>
+    <linearGradient id="st-spill" x1="0" y1="0" x2="0" y2="1"><stop class="s-light" offset="0" /><stop class="s-light-out" offset="1" /></linearGradient>
+    <clipPath id="st-glass"><rect x="110" y="190" width="520" height="250" rx="46" /><rect x="970" y="190" width="520" height="250" rx="46" /></clipPath>
+  </defs>
+  <rect width="1600" height="580" fill="url(#st-hull)" />
+  <path class="seams" d="M0 150H1600M0 480H1600M60 0V575M365 480V575M650 0V575M950 0V575M1235 480V575M1540 0V575" />
+  <path class="rim" d="M150 172H590q58 0 58 58V400q0 58-58 58H150q-58 0-58-58V230q0-58 58-58zM1010 172h440q58 0 58 58V400q0 58-58 58h-440q-58 0-58-58V230q0-58 58-58z" />
+  <g clip-path="url(#st-glass)">
+    <rect class="space" width="1600" height="575" />
+    <g class="stars">{stars.map(([x, y, r]) => <circle cx={x} cy={y} r={r} />)}</g>
+    <g class="orbit"><circle cx="1230" cy="520" r="215" fill="url(#st-planet)" /><path class="ring" d="M930 560Q1200 410 1530 440" /></g>
+    <path class="hulk" d="M0 330Q140 214 420 226 560 170 760 214 1010 220 1130 300 1250 330 1290 372 1120 420 900 418 700 470 430 432 150 420 0 330z" />
+  </g>
+  <path class="glare" d="M150 206L330 206 220 424H126V250zM1010 206h90L990 424V230z" />
+  <rect class="pipes" y="28" width="1600" height="12" /><rect class="pipes" y="52" width="1600" height="20" />
+  <path class="pipes" d="M250 20h22v60h-22zM520 20h22v60h-22zM1058 20h22v60h-22zM1328 20h22v60h-22z" />
+  <rect class="tube" x="560" y="92" width="480" height="8" /><path d="M560 100H1040L1130 575H470z" fill="url(#st-fall)" />
+  <path class="bulkhead" d="M700 168H900L944 212V575H656V212z" /><path class="seams" d="M700 178H900L934 212V575M666 575V212L700 178" />
+  <circle class="alarm-glow" cx="800" cy="194" r="34" /><rect class="alarm" x="784" y="187" width="32" height="13" rx="6" />
+  <path class="bolts" d="M672 260h8v8h-8zM672 380h8v8h-8zM672 500h8v8h-8zM920 260h8v8h-8zM920 380h8v8h-8zM920 500h8v8h-8z" />
+  <rect class="rail" x="0" y="506" width="640" height="9" /><rect class="rail" x="960" y="506" width="640" height="9" />
+  <rect class="ground" y="575" width="1600" height="225" />
+  <path class="joints" d="M0 598H1600M0 632H1600M0 682H1600M0 752H1600M740 575L672 800M860 575L928 800M620 575L450 800M980 575L1150 800M480 575L180 800M1120 575L1420 800M320 575L-140 800M1280 575L1740 800" />
+  <path class="spill" d="M718 575H882L1000 800H600z" fill="url(#st-spill)" />
+  <path class="guide" d="M596 575h8L420 800h-26zM996 575h8L1206 800h-26z" />
+</svg>

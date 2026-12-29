@@ -1,0 +1,15 @@
+---
+import Base from '../layouts/Base.astro';
+import { ui, thoughts, type Lang } from '../data/content';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+---
+<Base lang={lang} page="thinking">
+  <div class="lead"><h1>{ui[lang].titles.thinking}</h1></div>
+  {thoughts[lang].map((n) => (
+    <article class="thought reveal">
+      <h2>{n.title}</h2>
+      <div>{n.body.map((p) => <p>{p}</p>)}</div>
+    </article>
+  ))}
+</Base>

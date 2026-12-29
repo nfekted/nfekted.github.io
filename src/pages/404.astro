@@ -1,0 +1,14 @@
+---
+import Base from '../layouts/Base.astro';
+import { ui, paths } from '../data/content';
+---
+<Base lang="pt" title={ui.pt.lost.title} description={ui.pt.lost.title}>
+  <section class="lost">
+    <div>
+      <h1>{ui.pt.lost.title}</h1>
+      <p><a href={paths.pt.home}>{ui.pt.lost.back}</a></p>
+      <p class="lost-en" lang="en">{ui.en.lost.title} <a href={paths.en.home}>{ui.en.lost.back}</a></p>
+    </div>
+    <div class="dead-end" aria-hidden="true"><span class="leaf"></span></div>
+  </section>
+</Base>

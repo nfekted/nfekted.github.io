@@ -1,0 +1,22 @@
+---
+import { Image } from 'astro:assets';
+import { ui, tools, boardCase, type Lang } from '../data/content';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = ui[lang];
+const p = tools.find((x) => x.name === 'agent-board')!;
+---
+<article class="case" id="agent-board">
+  <div class="case-top reveal">
+    <div>
+      <h3>{p.name}</h3>
+      <p>{p.text[lang]}</p>
+      <p class="tech">{p.tech.join(', ')}</p>
+      <p class="links"><a href={p.href}>{t.source}<span class="sr">: {p.name}</span></a></p>
+    </div>
+    {p.shot && <Image src={p.shot.image} alt={p.shot.alt[lang]} widths={[400, 640, 880]} sizes="(max-width: 720px) calc(100vw - 2.5rem), 640px" />}
+  </div>
+  <dl class="reveal">
+    {boardCase[lang].map(([q, a]) => <div><dt>{q}</dt><dd>{a}</dd></div>)}
+  </dl>
+</article>

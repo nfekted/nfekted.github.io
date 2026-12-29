@@ -1,0 +1,41 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import BoardCase from './BoardCase.astro';
+import Place from './places/Place.astro';
+import Cinema from './places/Cinema.astro';
+import Lighthouse from './places/Lighthouse.astro';
+import Station from './places/Station.astro';
+import WaitingRoom from './places/WaitingRoom.astro';
+import { ui, paths, playable, tools, type Lang } from '../data/content';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = ui[lang];
+const [studio, free, wuwa, warframe] = playable;
+---
+<Base lang={lang} page="projects">
+  <div class="lead"><h1>{t.titles.projects}</h1><p>{t.projectsIntro}</p><a class="action" href={paths[lang].list}>{t.seeList}</a></div>
+
+  <section class="wing">
+    <h2>{t.playable}</h2>
+    <Place lang={lang} project={studio} kind="cinema"><Cinema /></Place>
+    <Place lang={lang} project={free} kind="waiting"><WaitingRoom /></Place>
+    <Place lang={lang} project={wuwa} kind="lighthouse"><Lighthouse /></Place>
+    <Place lang={lang} project={warframe} kind="station" slide><Station /></Place>
+  </section>
+
+  <section class="wing">
+    <h2>{t.tools}</h2>
+    <BoardCase lang={lang} />
+    <ul class="shelf">
+      {tools.filter((p) => p.name !== 'agent-board').map((p) => (
+        <li class={`${p.tone} reveal`}>
+          <h3>{p.name}</h3>
+          <p>{p.text[lang]}</p>
+          <p class="tech">{p.tech.join(', ')}</p>
+          <p class="links"><a href={p.href}>{t.source}<span class="sr">: {p.name}</span></a></p>
+        </li>
+      ))}
+    </ul>
+  </section>
+</Base>

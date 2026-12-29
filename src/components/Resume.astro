@@ -1,0 +1,45 @@
+---
+import Base from '../layouts/Base.astro';
+import { ui, paths, resume, skills, featured, NAME, EMAIL, LINKEDIN, type Lang } from '../data/content';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = ui[lang];
+const r = resume[lang];
+const groups = [[t.daily, skills.daily], [t.work, skills.work], [t.explored, skills.explored], [t.college, skills.college]] as const;
+---
+<Base lang={lang} page="resume">
+  <div class="lead">
+    <h1><span class="screen-only">{t.titles.resume}</span><span class="print-only">{NAME}</span></h1>
+    <p><span class="screen-only">{NAME}</span><span class="print-only">{EMAIL}, github.com/nfekted{LINKEDIN && `, ${LINKEDIN.replace(/^https?:\/\/(www\.)?/, '')}`}</span></p>
+    <button type="button" class="action" data-print>{r.print}</button>
+  </div>
+  <section class="cv">
+    <h2>{r.experience}</h2>
+    <div>
+      <h3>{r.role}</h3><p class="when">{r.company}, {r.period}</p>
+      <h4>{r.highlights}</h4>
+      <p>{r.scope}</p>
+      <ul>{r.projects.map((p) => <li>{p}</li>)}</ul>
+    </div>
+  </section>
+  <section class="cv">
+    <h2>{t.skillsTitle}</h2>
+    <div>
+      {groups.map(([k, items]) => <><h3>{k}</h3><p>{items.join(', ')}</p></>)}
+    </div>
+  </section>
+  <section class="cv">
+    <h2>{r.personal}</h2>
+    <div>{featured.map((p) => <><h3><a href={p.href}>{p.name}</a></h3><p>{p.text[lang]} <span class="tech">{p.tech.join(', ')}</span></p></>)}
+      <p class="all"><a href={paths[lang].list}>{t.allProjects}</a><span class="print-only">: {new URL(paths[lang].list, Astro.site).href.replace('https://', '')}</span></p>
+    </div>
+  </section>
+  <section class="cv">
+    <h2>{r.education}</h2>
+    <div>{r.courses.map(([c, s, y]) => <><h3>{c}</h3><p class="when">{s}, {y}</p></>)}</div>
+  </section>
+  <section class="cv">
+    <h2>{r.more}</h2>
+    <div><ul>{r.extras.map((e) => <li>{e}</li>)}</ul></div>
+  </section>
+</Base>

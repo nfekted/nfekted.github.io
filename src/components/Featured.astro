@@ -1,0 +1,27 @@
+---
+import { Image } from 'astro:assets';
+import { ui, featured, paths, type Lang } from '../data/content';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = ui[lang];
+---
+<section class="featured">
+  <div class="featured-head reveal">
+    <h2>{t.featuredTitle}</h2>
+    <a href={paths[lang].list}>{t.allProjects}</a>
+  </div>
+  <ul>
+    {featured.map((p, i) => (
+      <li class="reveal">
+        <a class="peek" href={p.href} tabindex="-1">
+          <Image src={p.shot.image} alt={p.shot.alt[lang]} widths={[400, 720, 880]} sizes={i === 0 ? '(max-width: 720px) calc(100vw - 2.5rem), 700px' : '(max-width: 720px) calc(100vw - 2.5rem), 390px'} />
+        </a>
+        <h3>{p.name}</h3>
+        <p>{p.text[lang]}</p>
+        <p class="tech">{p.tech.join(', ')}</p>
+        <p class="links"><a href={p.href}>{p.source ? t.open : t.source}<span class="sr">: {p.name}</span></a>{p.name === 'agent-board' && <a href={`${paths[lang].projects}#agent-board`}>{t.story}</a>}</p>
+        {i === 0 && p.why && <p class="story">{p.why[lang]}</p>}
+      </li>
+    ))}
+  </ul>
+</section>

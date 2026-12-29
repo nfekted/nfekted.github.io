@@ -1,0 +1,49 @@
+---
+import Base from '../layouts/Base.astro';
+import Cinema from './places/Cinema.astro';
+import Lighthouse from './places/Lighthouse.astro';
+import Station from './places/Station.astro';
+import WaitingRoom from './places/WaitingRoom.astro';
+import Album from './covers/Album.astro';
+import Board from './covers/Board.astro';
+import Gift from './covers/Gift.astro';
+import Lockers from './covers/Lockers.astro';
+import Table from './covers/Table.astro';
+import '../styles/places.css';
+import '../styles/grid.css';
+import { ui, paths, playable, tools, type Lang } from '../data/content';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = ui[lang];
+const places = {
+  'Estúdio de Efeitos': ['cinema', Cinema], 'Hora Livre': ['waiting', WaitingRoom],
+  'WuWa Calculator': ['lighthouse', Lighthouse], 'Warframe Tracker': ['station', Station],
+} as Record<string, [string, typeof Cinema]>;
+const covers = {
+  'agent-board': ['board', Board], 'skill-loadout': ['lockers', Lockers], 'World Album': ['album', Album],
+  'Mesa de RPG': ['table', Table], 'Amigo Secreto': ['gift', Gift],
+} as Record<string, [string, typeof Board]>;
+const cards = [...playable, ...tools].map((p) => {
+  const [kind, Art] = places[p.name] ?? covers[p.name] ?? [];
+  if (!Art) throw new Error(`Projeto sem capa na grade: ${p.name}`);
+  return { ...p, kind, Art, place: p.name in places };
+});
+---
+<Base lang={lang} page="list">
+  <div class="lead list-lead">
+    <h1>{t.titles.list}</h1>
+    <p><a href={paths[lang].projects} data-door>{t.seePlaces}</a></p>
+  </div>
+  <ul class="grid">
+    {cards.map(({ Art, ...p }) => (
+      <li class="card">
+        <div class={`thumb ${p.place ? 'place' : 'cover'} ${p.kind}`} aria-hidden="true">
+          {p.place ? <div class="set"><Art /><div class="doorway"><span class="beyond"></span><span class="leaf"></span></div></div> : <Art />}
+        </div>
+        <h2><a href={p.href}>{p.name}</a></h2>
+        <p>{p.text[lang]}</p>
+        {p.source ? <a class="code" href={p.source}>{t.source}<span class="sr">: {p.name}</span></a> : <span class="code">{t.onlyCode}</span>}
+      </li>
+    ))}
+  </ul>
+</Base>

@@ -1,0 +1,40 @@
+/* Todos os projetos, só a grade */
+.list-lead { padding-bottom: 2rem; }
+.grid { list-style: none; padding: 0 0 3rem; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2.5rem 1.5rem; }
+.card { position: relative; }
+.card h2 { font-size: 1.3rem; margin-bottom: .25rem; }
+.card h2 a { color: var(--ink); text-decoration: none; }
+/* O nome estica o clique para o cartão inteiro */
+.card h2 a::after { content: ''; position: absolute; inset: 0; border-radius: 8px; }
+.card h2 a:focus-visible { outline: none; } .card h2 a:focus-visible::after { outline: 3px solid var(--accent); outline-offset: 5px; }
+.card:hover h2 a { text-decoration: underline; }
+.card p { color: var(--soft); line-height: 1.5; }
+.card .code { display: inline-block; margin-top: .5rem; font-size: .95rem; } a.code { position: relative; z-index: 1; } span.code { color: var(--soft); }
+.thumb { position: relative; aspect-ratio: 16 / 10; overflow: hidden; border-radius: 8px; margin: 0 0 .9rem; }
+.thumb.place .set { position: absolute; inset: 0; aspect-ratio: auto; min-height: 0; }
+.thumb > svg { position: absolute; inset: 0; width: 100%; height: 100%; transition: scale .5s cubic-bezier(.3,.7,.2,1); }
+.thumb .leaf { transition: transform .5s cubic-bezier(.3,.7,.2,1); }
+.card:is(:hover, :focus-within) .thumb > svg { scale: 1.04; }
+.card:is(:hover, :focus-within) .leaf { transform: rotateY(58deg); } .card:is(:hover, :focus-within) .station .leaf { transform: translateX(-62%); }
+/* As cenas só ganham vida no cartão em foco */
+:root[data-motion] .thumb * { animation-play-state: paused !important; }
+:root[data-motion] .card:is(:hover, :focus-within) .thumb * { animation-play-state: running !important; }
+
+.cover { --lit: var(--light); }
+.cover .c1 { fill: var(--c1); } .cover .c2 { fill: var(--c2); } .cover .c3 { fill: var(--c3); } .cover .c4 { fill: var(--c4); } .cover .c5 { fill: var(--c5); } .cover .c6 { fill: var(--c6); }
+.cover .lit { fill: var(--lit); } .cover .halo { fill: var(--lit); opacity: .2; }
+.cover .edges { fill: none; stroke: var(--c3); stroke-width: 2.5; stroke-linejoin: round; }
+.board { --c1: #9fb6cc; --c2: #dfe7ee; --c3: #6d869f; --c4: #93a9bf; --c5: #d8875f; --c6: #5b8fb5; }
+.lockers { --c1: #e0b28d; --c2: #c8754c; --c3: #96502f; --c4: #dd9468; --c5: #7a4a34; --c6: #4f8582; }
+.album { --c1: #8fb08a; --c2: #f1eedd; --c3: #5d7f5a; --c4: #cfdcc2; --c5: #4a86a0; --c6: #6d9a55; }
+.table { --c1: #a79cc4; --c2: #75669c; --c3: #54477a; --c4: #8e7fb5; --c5: #96694f; --c6: #e8dfc8; }
+.gift { --c1: #d9a3a3; --c2: #6f9a8a; --c3: #a86669; --c4: #4f7d70; --c5: #b3474f; --c6: #e3bd62; }
+:root[data-theme='dark'] .board { --c1: #16222e; --c2: #21313f; --c3: #0d151d; --c4: #3d5367; --c5: #8a4f38; --c6: #32566f; }
+:root[data-theme='dark'] .lockers { --c1: #23140e; --c2: #6a3823; --c3: #371c12; --c4: #8c4e33; --c5: #42271b; --c6: #2f5a58; }
+:root[data-theme='dark'] .album { --c1: #14231a; --c2: #35463a; --c3: #0b1510; --c4: #22332a; --c5: #2f6076; --c6: #567a43; }
+:root[data-theme='dark'] .table { --c1: #1a1528; --c2: #3a3058; --c3: #100c1a; --c4: #54467c; --c5: #573a2c; --c6: #a59b82; }
+:root[data-theme='dark'] .gift { --c1: #28141a; --c2: #23463d; --c3: #170a0f; --c4: #315f52; --c5: #7d2b36; --c6: #b18c3f; }
+
+@media (max-width: 900px) { .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+/* No celular, só capa e nome: cabe mais projeto por tela */
+@media (max-width: 520px) { .grid { gap: 1.5rem 1rem; } .card h2 { font-size: 1.05rem; } .card p { display: none; } .thumb { margin-bottom: .6rem; } .card .code { margin-top: .1rem; font-size: .85rem; } }

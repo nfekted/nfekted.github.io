@@ -1,0 +1,104 @@
+/* Lugares: sem movimento, a cena e a captura ficam uma abaixo da outra; com movimento, a rolagem atravessa a porta */
+.place { margin: 0 calc(50% - 50vw) 4rem; }
+.view { position: relative; }
+.set { position: relative; aspect-ratio: 2; min-height: 340px; width: 100%; overflow: hidden; container-type: size; }
+.set svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.doorway { --u: max(calc(100cqw / 1600), calc(100cqh / 800)); position: absolute; left: 50%; top: 50%; width: calc(170 * var(--u)); height: calc(350 * var(--u)); translate: -50% -50%; perspective: calc(800 * var(--u)); perspective-origin: 0 50%; box-shadow: 0 0 0 calc(9 * var(--u)) var(--frame), 0 0 calc(70 * var(--u)) var(--spill); }
+.beyond { position: absolute; inset: 0; background: var(--light); }
+.doorway .leaf { position: absolute; inset: 0; background: var(--leaf); transform-origin: left; transform: rotateY(18deg); }
+.doorway .leaf::after { content: ''; position: absolute; right: 9%; top: 52%; width: calc(13 * var(--u)); height: calc(13 * var(--u)); border-radius: 50%; background: var(--light); }
+.shot { display: block; width: min(92vw, 1120px); margin: 1.5rem auto 0; }
+.shot img { display: block; width: 100%; height: auto; border-radius: 4px; }
+.why { width: min(1120px, 100% - 2.5rem); padding-right: clamp(0px, 100vw - 50rem, 24rem); margin: clamp(2.5rem, 7vw, 5rem) auto clamp(3.5rem, 10vw, 7rem); font-size: clamp(1.3rem, 2.6vw, 1.9rem); line-height: 1.4; text-wrap: pretty; }
+.caption { width: min(1120px, 100% - 2.5rem); margin-inline: auto; padding-block: 1.1rem; }
+
+:root[data-motion] .track { height: 240vh; height: 240svh; }
+:root[data-motion] .stage { position: sticky; top: 0; height: 100vh; height: 100svh; display: flex; flex-direction: column; }
+:root[data-motion] .view { flex: 1; min-height: 0; overflow: hidden; container-type: size; }
+:root[data-motion] .set { position: absolute; inset: 0; aspect-ratio: auto; min-height: 0; overflow: visible; }
+:root[data-motion] .shot { position: absolute; left: 50%; top: 50%; width: min(94cqw, 1120px, 150cqh); margin: 0; translate: -50% -50%; opacity: 0; }
+
+.waiting { --hi: #c3d1bd; --lo: #a9bba6; --dado: #8fa68f; --ground: #9aaa98; --tile: #8a9b89; --seat: #5d8a55; --seat-top: #6f9d66; --metal: #56655a; --frame: #6f8570; --lamp: rgb(251 253 233 / .55); --face: #f4f6e6; }
+:root[data-theme='dark'] .waiting { --hi: #1c2c25; --lo: #131f1b; --dado: #0f1a17; --ground: #0c1513; --tile: #15231f; --seat: #2f4d33; --seat-top: #3b6040; --metal: #22322b; --frame: #22352c; --lamp: rgb(190 214 160 / .16); --face: #b9c6a0; }
+.waiting .s-wall-hi { stop-color: var(--hi); } .waiting .s-wall-lo { stop-color: var(--lo); }
+.place .s-lamp { stop-color: var(--lamp); } .place .s-lamp-out { stop-color: var(--lamp); stop-opacity: 0; }
+.place .s-light { stop-color: var(--light); stop-opacity: .55; } .place .s-light-out { stop-color: var(--light); stop-opacity: 0; }
+.waiting .dado { fill: var(--dado); } .waiting .rail { fill: var(--frame); } .waiting .ground { fill: var(--ground); }
+.waiting .tiles { fill: none; stroke: var(--tile); stroke-width: 2; } .place .shade { fill: #000; opacity: .18; }
+.place .metal { fill: var(--metal); }
+.place .spill { opacity: .3; }
+.waiting .rim { fill: var(--metal); } .waiting .face { fill: var(--face); }
+.waiting .mark, .waiting .hand { stroke: #142a2c; stroke-width: 2.5; stroke-linecap: round; fill: none; }
+.waiting .hour { stroke-width: 4.5; } .waiting .minute { stroke-width: 3; transform: rotate(96deg); } .waiting .second { stroke: #b0452f; stroke-width: 1.6; }
+/* O segundo corre, o minuto tenta avançar e volta */
+:root[data-motion] .waiting .second { animation: second 20s steps(20) infinite; }
+:root[data-motion] .waiting .minute { animation: minute 20s infinite; }
+@keyframes second { to { transform: rotate(360deg); } }
+@keyframes minute { 0%, 96% { transform: rotate(96deg); } 98% { transform: rotate(102deg); } 100% { transform: rotate(96deg); } }
+
+
+.shot picture { display: contents; }
+@media (max-width: 600px) {
+  .shot { width: min(82vw, 390px); }
+  :root[data-motion] .shot { width: min(90cqw, 57cqh); }
+}
+
+/* Cinema */
+.cinema { --hall: #b9a3a0; --screen: #e9e6d6; --rim: #8e7573; --fold: #a4605e; --fold-lo: #8f4f50; --valance: #7f4346; --carpet: #97807e; --seat: #86484b; --seat-hi: #a86a69; --frame: #8e7573; }
+:root[data-theme='dark'] .cinema { --hall: #140e12; --screen: #39403a; --rim: #0b080a; --fold: #3f1d24; --fold-lo: #2f151b; --valance: #2a1218; --carpet: #100b0e; --seat: #35161d; --seat-hi: #5c2a33; --frame: #17191a; }
+.cinema .hall-wall { fill: var(--hall); } .cinema .screen { fill: var(--rim); } .cinema .screen.lit { fill: var(--screen); }
+.cinema .fold { fill: var(--fold); } .cinema .fold-lo { fill: var(--fold-lo); } .cinema .valance { fill: var(--valance); }
+.cinema .stage-edge { fill: var(--rim); } .cinema .carpet { fill: var(--carpet); }
+.cinema .seat { fill: var(--seat); stroke: var(--rim); stroke-width: 2; } .cinema .seat-hi { fill: var(--seat-hi); }
+.cinema .beam { opacity: .3; }
+:root[data-motion] .cinema .beam { animation: projector 7s ease-in-out infinite; }
+@keyframes projector { 0%, 100% { opacity: .3; } 22% { opacity: .22; } 41% { opacity: .34; } 63% { opacity: .25; } 80% { opacity: .32; } }
+
+/* Farol */
+.lighthouse { --sky-hi: #8fb0bd; --sky-lo: #d9dccb; --star: transparent; --far-sea: #7fa5ae; --ripple: #a9c4c8; --tower-hi: #f1eee2; --tower-lo: #c5c8bf; --stripe: #b0564a; --iron: #3b4a50; --room: #dfe6c9; --rock: #5f6a69; --rock-hi: #7d8885; --n0: #6496a3; --n1: #4a7f90; --n2: #346a7d; --crest: #dceceb; --figure: #2b464f; --frame: #55625f; }
+:root[data-theme='dark'] .lighthouse { --sky-hi: #060d18; --sky-lo: #14283a; --star: #b9c9cf; --far-sea: #0c1d2a; --ripple: #1f3a49; --tower-hi: #46545a; --tower-lo: #1b262d; --stripe: #5c2a28; --iron: #0b1218; --room: #cfd6a0; --rock: #0f171b; --rock-hi: #202c31; --n0: #11303e; --n1: #0c2532; --n2: #081a25; --crest: #5e8d98; --figure: #02060a; --frame: #131c21; }
+.lighthouse .s-sky-hi { stop-color: var(--sky-hi); } .lighthouse .s-sky-lo { stop-color: var(--sky-lo); }
+.lighthouse .s-tower-hi { stop-color: var(--tower-hi); } .lighthouse .s-tower-lo { stop-color: var(--tower-lo); }
+.place .stars { fill: var(--star); }
+.lighthouse .far-sea { fill: var(--far-sea); } .lighthouse .ripples { fill: none; stroke: var(--ripple); stroke-width: 3; stroke-linecap: round; }
+.lighthouse .stripe { fill: var(--stripe); } .lighthouse .iron { fill: var(--iron); } .lighthouse .lamp-room { fill: var(--room); }
+.lighthouse .rock { fill: var(--rock); } .lighthouse .rock-hi { fill: var(--rock-hi); }
+.lighthouse .n0 { fill: var(--n0); } .lighthouse .n1 { fill: var(--n1); } .lighthouse .n2 { fill: var(--n2); }
+.lighthouse .crest { fill: none; stroke: var(--crest); stroke-width: 3; opacity: .55; }
+.lighthouse .beam { opacity: .75; } .lighthouse .beam-turn { transform-origin: 800px 84px; } .lighthouse .glint { opacity: .5; } .lighthouse .glint-track { transform: translateX(420px); }
+.lighthouse .wake { fill: none; stroke: var(--figure); stroke-width: 2; stroke-linecap: round; opacity: .6; }
+.lighthouse .figure { fill: var(--figure); opacity: 0; }
+/* Ida e volta do facho em 10s; a figura só está lá em uma passagem a cada 30s */
+:root[data-motion] .lighthouse .beam-turn { animation: turn 5s cubic-bezier(.37,0,.63,1) infinite alternate; }
+:root[data-motion] .lighthouse .glint-track { animation: glint 5s cubic-bezier(.37,0,.63,1) infinite alternate; }
+:root[data-motion] .lighthouse .figure { animation: figure 30s linear infinite; }
+:root[data-motion] .lighthouse .swell { animation: drift 9s linear infinite; }
+:root[data-motion] .lighthouse .swell.w-1 { animation-duration: 12s; animation-direction: reverse; } :root[data-motion] .lighthouse .swell.w-2 { animation-duration: 14s; }
+:root[data-motion] .lighthouse .swell > * { animation: heave 4.5s ease-in-out infinite alternate; } :root[data-motion] .lighthouse .w-1 > * { animation-duration: 5.5s; animation-delay: -2s; }
+@keyframes turn { from { transform: scaleX(1); } to { transform: scaleX(-1); } }
+@keyframes glint { from { transform: translateX(420px); } to { transform: translateX(-420px); } }
+@keyframes figure { 0%, 28% { opacity: 0; } 31%, 36% { opacity: 1; } 39%, 100% { opacity: 0; } }
+@keyframes drift { to { transform: translateX(var(--l)); } }
+@keyframes heave { from { transform: translateY(6px); } to { transform: translateY(-9px); } }
+
+/* Estação espacial */
+.station { --hull-hi: #c9d0d6; --hull-lo: #a5afb8; --seam: #8f9aa4; --rim: #7f8b96; --space: #14202e; --star: #dfe7ea; --planet-hi: #d58a62; --planet-lo: #54303a; --ring: #e3c3a0; --hulk: #070c13; --pipe: #8a96a0; --bulkhead: #909ca6; --bolt: #6c7883; --rail: #c98f3c; --ground: #8e99a2; --joint: #7b8690; --guide: #d3a63e; --frame: #5f6b76; --tube: #fbfde9; --lamp: rgb(251 253 233 / .4); --alarm: #d9822b; }
+:root[data-theme='dark'] .station { --hull-hi: #1a2129; --hull-lo: #12181f; --seam: #0a0e13; --rim: #2a343e; --space: #03060b; --star: #c8d4da; --planet-hi: #a65f43; --planet-lo: #1b1118; --ring: #7d6552; --hulk: #0a0f16; --pipe: #242d36; --bulkhead: #202932; --bolt: #3b4752; --rail: #6d4f24; --ground: #0d1217; --joint: #1b232b; --guide: #6b5422; --frame: #2f3a44; --tube: #cfd8c4; --lamp: rgb(200 220 205 / .1); --alarm: #e08a2e; }
+.station .s-hull-hi { stop-color: var(--hull-hi); } .station .s-hull-lo { stop-color: var(--hull-lo); }
+.station .s-planet-hi { stop-color: var(--planet-hi); } .station .s-planet-lo { stop-color: var(--planet-lo); }
+.station .seams, .station .joints { fill: none; stroke: var(--seam); stroke-width: 3; } .station .joints { stroke: var(--joint); }
+.station .rim { fill: var(--rim); } .station .space { fill: var(--space); } .station .hulk { fill: var(--hulk); }
+.station .ring { fill: none; stroke: var(--ring); stroke-width: 5; opacity: .6; } .station .glare { fill: #fff; opacity: .035; }
+.station .pipes { fill: var(--pipe); } .station .tube { fill: var(--tube); } .station .bulkhead { fill: var(--bulkhead); } .station .bolts { fill: var(--bolt); }
+.station .rail { fill: var(--rail); } .station .ground { fill: var(--ground); } .station .guide { fill: var(--guide); }
+.station .alarm, .station .alarm-glow { fill: var(--alarm); } .station .alarm-glow { opacity: .22; }
+.station .hulk { transform: translateX(1650px); }
+.station .doorway { overflow: hidden; }
+.station .doorway .leaf { transform: translateX(-10%); border-right: calc(12 * var(--u)) solid var(--alarm); border-image: repeating-linear-gradient(-45deg, var(--guide) 0 10px, #11161b 10px 20px) 12; }
+.station .doorway .leaf::after { right: auto; left: 50%; top: 20%; width: calc(62 * var(--u)); height: calc(62 * var(--u)); translate: -30% 0; box-shadow: 0 0 0 calc(7 * var(--u)) var(--frame); }
+:root[data-motion] .station .hulk { animation: hulk 32s linear 3s infinite; }
+:root[data-motion] .station .orbit { animation: orbit 90s ease-in-out infinite alternate; }
+:root[data-motion] .station .alarm-glow { animation: alarm 4s ease-in-out infinite; }
+@keyframes hulk { 0% { transform: translateX(1650px); } 50%, 100% { transform: translateX(-1400px); } }
+@keyframes orbit { to { transform: translateX(-90px); } }
+@keyframes alarm { 50% { opacity: .02; } }

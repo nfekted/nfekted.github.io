@@ -1,0 +1,28 @@
+---
+// Cinema vazio: o projetor está ligado, a sessão corre e não há ninguém.
+const rows = [
+  { y: 618, w: 58, aisle: 118, n: 13 },
+  { y: 668, w: 78, aisle: 158, n: 10 },
+  { y: 732, w: 104, aisle: 214, n: 7 },
+];
+---
+<svg viewBox="0 0 1600 800" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <linearGradient id="ci-beam" x1="0" y1="0" x2="0" y2="1"><stop class="s-light" offset="0" /><stop class="s-light-out" offset="1" /></linearGradient>
+    <linearGradient id="ci-spill" x1="0" y1="0" x2="0" y2="1"><stop class="s-light" offset="0" /><stop class="s-light-out" offset="1" /></linearGradient>
+    <pattern id="ci-fold" width="46" height="10" patternUnits="userSpaceOnUse"><rect width="46" height="10" class="fold" /><rect x="26" width="20" height="10" class="fold-lo" /></pattern>
+  </defs>
+  <rect class="hall-wall" width="1600" height="800" />
+  <rect class="screen" x="380" y="112" width="840" height="412" />
+  <rect class="screen lit" x="396" y="126" width="808" height="384" />
+  <path class="beam" d="M770 0H830L1204 510H396z" fill="url(#ci-beam)" />
+  <rect width="372" height="575" fill="url(#ci-fold)" /><rect x="1228" width="372" height="575" fill="url(#ci-fold)" />
+  <path class="valance" d="M0 0H1600V74q-100 44-200 0t-200 0-200 0-200 0-200 0-200 0-200 0-200 0z" />
+  <rect class="stage-edge" y="540" width="1600" height="35" />
+  <rect class="carpet" y="575" width="1600" height="225" />
+  <path class="spill" d="M718 575H882L990 800H610z" fill="url(#ci-spill)" />
+  {rows.map(({ y, w, aisle, n }) => [-1, 1].map((side) => Array.from({ length: n }, (_, i) => {
+    const x = 800 + side * (aisle + i * (w + 7) + w / 2) - w / 2;
+    return <><rect class="seat" x={x} y={y} width={w} height="180" rx={w * 0.2} /><rect class="seat-hi" x={x + w * 0.12} y={y + w * 0.1} width={w * 0.76} height="4" rx="2" /></>;
+  })))}
+</svg>

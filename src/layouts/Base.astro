@@ -1,0 +1,65 @@
+---
+import '@fontsource-variable/instrument-sans';
+import '../styles/global.css';
+import { ui, paths, NAME, EMAIL, GITHUB, LINKEDIN, type Lang, type PageId } from '../data/content';
+
+/** Sem `page`, é uma página fora do menu (404): não é indexada nem tem versão no outro idioma. */
+interface Props { lang: Lang; page?: PageId; title?: string; description?: string }
+const { lang, page, ...props } = Astro.props;
+const t = ui[lang];
+const other: Lang = lang === 'pt' ? 'en' : 'pt';
+const title = `${NAME}: ${page ? t.titles[page] : props.title}`;
+const description = page ? t.descriptions[page] : props.description;
+const url = page && new URL(paths[lang][page], Astro.site);
+const cover = new URL('/og.jpg', Astro.site);
+const pages: PageId[] = ['home', 'projects', 'thinking', 'resume'];
+---
+<!doctype html>
+<html lang={t.htmlLang} data-theme="dark">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    {url ? <link rel="canonical" href={url} /> : <meta name="robots" content="noindex" />}
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={NAME} />
+    <meta property="og:locale" content={lang === 'pt' ? 'pt_BR' : 'en_US'} />
+    {url && <meta property="og:url" content={url} />}
+    <meta property="og:image" content={cover} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={t.coverAlt} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <link rel="icon" type="image/svg+xml" href="/door.svg" />
+    {page && <link rel="alternate" hreflang="pt-BR" href={new URL(paths.pt[page], Astro.site)} />}
+    {page && <link rel="alternate" hreflang="en" href={new URL(paths.en[page], Astro.site)} />}
+    <script is:inline>
+      if (matchMedia('(prefers-reduced-motion: no-preference)').matches) document.documentElement.dataset.motion = '';
+      try { const s = localStorage.getItem('theme'); if (s) document.documentElement.dataset.theme = s; if (sessionStorage.getItem('door')) { sessionStorage.removeItem('door'); document.documentElement.dataset.arriving = ''; } } catch {}
+    </script>
+  </head>
+  <body data-page={page}>
+    <a class="skip" href="#content">{t.skip}</a>
+    <header class="top">
+      <a class="brand" href={paths[lang].home}>{NAME}</a>
+      <nav>
+        {pages.map((p) => <a href={paths[lang][p]} aria-current={p === page ? 'page' : page === 'list' && p === 'projects' ? 'true' : undefined}>{t.nav[p]}</a>)}
+      </nav>
+      <div class="tools">
+        <a href={paths[other][page ?? 'home']} lang={ui[other].htmlLang}>{t.other}</a>
+        <button type="button" class="switch" data-theme-toggle aria-label={t.theme} title={t.theme}><span></span></button>
+      </div>
+    </header>
+    <main id="content"><slot /></main>
+    <footer class="foot">
+      <h2>{t.contact}</h2>
+      <p><a href={`mailto:${EMAIL}`}>{EMAIL}</a></p>
+      <p><a href={GITHUB}>github.com/nfekted</a></p>
+      {LINKEDIN && <p><a href={LINKEDIN}>LinkedIn</a></p>}
+    </footer>
+    <script>import '../scripts/motion';</script>
+  </body>
+</html>
