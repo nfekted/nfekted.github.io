@@ -102,3 +102,18 @@
 @keyframes hulk { 0% { transform: translateX(1650px); } 50%, 100% { transform: translateX(-1400px); } }
 @keyframes orbit { to { transform: translateX(-90px); } }
 @keyframes alarm { 50% { opacity: .02; } }
+
+/* Parede de gavetas */
+.drawers { --body: #8a6440; --front: #c08f5c; --near: #cd9d69; --panel: #b38250; --knob: #f1e3c4; --ground: #a58d72; --board: #937b61; --skirt: #7a5838; --red: #b3474f; --red-hi: #cf6464; --gold: #e3b04b; --blue: #3f7d9c; --paper: #fbf6e6; --figure: #2a2320; --frame: #6d4d30; }
+:root[data-theme='dark'] .drawers { --body: #160e09; --front: #38241a; --near: #4d3224; --panel: #2e1d15; --knob: #a88f63; --ground: #120d0a; --board: #21170f; --skirt: #0d0806; --red: #7d2b36; --red-hi: #a04248; --gold: #b18c3f; --blue: #2f6076; --paper: #cfc9ae; --figure: #1b1512; --frame: #1f140e; }
+.drawers .body { fill: var(--body); }
+.drawers .lit { fill: var(--light); } .drawers .ground { fill: var(--ground); } .drawers .skirt { fill: var(--skirt); } .drawers .boards { fill: none; stroke: var(--board); stroke-width: 2; }
+.drawers .red { fill: var(--red); } .drawers .red-hi { fill: var(--red-hi); } .drawers .gold { fill: var(--gold); } .drawers .blue { fill: var(--blue); } .drawers .paper { fill: var(--paper); }
+.drawers .paper.rim { stroke: var(--blue); stroke-width: 7; } .drawers .ink { fill: none; stroke: var(--figure); stroke-width: 4.5; stroke-linecap: round; stroke-linejoin: round; }
+.drawers .restless { transform: translateY(5px); } .drawers .roll { transform-origin: 1090px 668px; }
+/* Alguém, ou algo, empurra a gaveta por dentro; a bola do bingo nunca para de vez */
+:root[data-motion] .drawers .restless { animation: restless 11s ease-in-out infinite; }
+:root[data-motion] .drawers .stray { animation: stray 9s ease-in-out infinite alternate; } :root[data-motion] .drawers .roll { animation: roll 9s ease-in-out infinite alternate; }
+@keyframes restless { 0%, 55% { transform: none; } 68%, 72% { transform: translateY(13px); } 75% { transform: translateY(9px); } 86% { transform: translateY(17px); } 92%, 100% { transform: none; } }
+@keyframes stray { to { transform: translateX(150px); } }
+@keyframes roll { to { transform: rotate(253deg); } }

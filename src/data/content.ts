@@ -2,6 +2,8 @@ import type { ImageMetadata } from 'astro';
 import agentBoard from '../assets/projects/agent-board.png';
 import efeitos from '../assets/projects/estudio-de-efeitos.png';
 import efeitosPhone from '../assets/projects/estudio-de-efeitos-celular.png';
+import gaveta from '../assets/projects/gaveta-da-bagunca.png';
+import gavetaPhone from '../assets/projects/gaveta-da-bagunca-celular.png';
 import horaLivre from '../assets/projects/hora-livre.png';
 import horaLivrePhone from '../assets/projects/hora-livre-celular.png';
 import wuwa from '../assets/projects/wuwa-calculator.png';
@@ -68,6 +70,11 @@ export const playable: PlayableProject[] = [
     why: { pt: 'Nasceu do mesmo incômodo da calculadora, mas com outra pergunta. Lá, eu queria saber o quanto um personagem é forte. Aqui, o que ainda falta. São mais de 800 itens, e ninguém guarda isso de cabeça.',
       en: 'It came from the same frustration as the calculator, but with a different question. There, I wanted to know how strong a character is. Here, what is still missing. There are over 800 items, and nobody keeps that in their head.' },
     shot: { image: warframe, phone: warframePhone, alt: { pt: 'Lista de itens do Warframe Tracker com o progresso de Maestria.', en: 'Warframe Tracker item list with Mastery progress.' } } },
+  { name: 'Gaveta da Bagunça', tech: ['JavaScript', 'Vite', 'GSAP'], tone: 'clay', href: app('gaveta-da-bagunca'), source: code('gaveta-da-bagunca'),
+    text: { pt: 'Ferramentas pequenas e aleatórias para usar no navegador, sem criar conta. Já tem um amigo secreto por link com senha e um bingo com narração.', en: 'A junk drawer of small, random browser tools, no account needed. In Portuguese. So far: a secret santa with password-protected links and a narrated bingo caller.' },
+    why: { pt: 'São ferramentas que eu procurava e não encontrava. Para o amigo secreto, todo mundo precisava criar conta. Para sortear um bingo, também não achei nada funcional sem cadastro. Então estou fazendo as minhas.',
+      en: 'These are tools I looked for and could not find. For a secret santa, everyone had to create an account. For drawing bingo numbers, I found nothing that worked without signing up either. So I am making my own.' },
+    shot: { image: gaveta, phone: gavetaPhone, alt: { pt: 'Gaveta aberta com amigo secreto, bingo, Hora Livre, Estúdio de Efeitos e algumas tralhas.', en: 'An open drawer with a secret santa, a bingo, Hora Livre, Estúdio de Efeitos and some odds and ends.' } } },
 ];
 
 export const tools: Project[] = [
@@ -80,8 +87,6 @@ export const tools: Project[] = [
     text: { pt: 'Álbum de figurinhas digital sobre o mundo, com dados da Wikipedia e da Wikidata.', en: 'A digital sticker album about the world, powered by Wikipedia and Wikidata.' } },
   { name: 'Mesa de RPG', tech: ['Python', 'FastAPI', 'LangChain', 'React'], tone: 'dusk', href: code('agentic-tabletop-rpg'),
     text: { pt: 'Você é o mestre e agentes de IA são os jogadores, com memória que também esquece.', en: 'You are the Game Master and AI agents are the players, with memory that also forgets.' } },
-  { name: 'Amigo Secreto', tech: ['HTML', 'CSS', 'JavaScript'], tone: 'clay', href: code('amigo-secreto'),
-    text: { pt: 'Sorteio em que cada pessoa abre o próprio resultado por um link com senha.', en: 'A secret santa where each person opens their own result from a password-protected link.' } },
 ];
 
 const pick = (name: string) => {
@@ -90,7 +95,7 @@ const pick = (name: string) => {
   return { ...p, shot: p.shot };
 };
 /** Destaques da página inicial, em ordem; o primeiro aparece maior. */
-export const featured = [pick('Estúdio de Efeitos'), pick('Hora Livre'), pick('agent-board')];
+export const featured = [pick('Estúdio de Efeitos'), pick('Gaveta da Bagunça'), pick('agent-board')];
 
 /** A história do agent-board, em pergunta e resposta. */
 export const boardCase: Record<Lang, [string, string][]> = {
